@@ -1,7 +1,7 @@
 {
   "name": "anchorgenius",
   "version": "1.0.0",
-  "description": "Read the SEO state of your websites in Claude. One skill and a remote MCP connection to AnchorGenius: Search Console reports, signals and a short site brief. It has no backlink data and no keyword volumes.",
+  "description": "Ask Claude about your own websites, from your Google Search Console data and a crawl of your pages. Adds the AnchorGenius server and a skill that tells Claude which tool answers which SEO question.",
   "author": {
     "name": "SPARQ VENTURES UG (haftungsbeschränkt)",
     "url": "https://anchorgenius.com"
@@ -12,12 +12,11 @@
   "keywords": [
     "seo",
     "search-console",
+    "google-search-console",
     "gsc",
-    "traffic",
-    "rankings",
-    "keywords",
-    "internal-links",
-    "mcp"
+    "quick-wins",
+    "competing-pages",
+    "internal-links"
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://anchorgenius.com/docs",

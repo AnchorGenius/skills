@@ -342,7 +342,7 @@ def replace_in(path, old, new):
 def mutations():
     pj = ".claude-plugin/plugin.json"
     mj = ".claude-plugin/marketplace.json"
-    sk = "skills/anchorgenius/SKILL.md"
+    sk = "skills/get-started/SKILL.md"
 
     def rm(rel):
         return lambda r: (r / rel).unlink()
@@ -354,7 +354,7 @@ def mutations():
         return run
 
     def rename_skill_folder(r):
-        (r / "skills" / "anchorgenius").rename(r / "skills" / "other")
+        (r / "skills" / "get-started").rename(r / "skills" / "other")
 
     def pop_key(rel, key):
         return lambda r: edit_json(r / rel, lambda d: d.pop(key))
@@ -378,7 +378,7 @@ def mutations():
             fh.write("line\n" * 600)
 
     def long_description(r):
-        replace_in(r / sk, "description: ", "description: " + "word " * 220)
+        replace_in(r / sk, 'description: "', 'description: "' + "word " * 220)
 
     def short_readme(r):
         (r / "README.md").write_text(
@@ -404,13 +404,13 @@ def mutations():
         ("R05", set_key(pj, "version", "1.0.1")),
         ("R05", lambda r: edit_json(r / mj, lambda d: d.__setitem__("name", "other"))),
         ("R06", rm(sk)),
-        ("R06", lambda r: replace_in(r / sk, "name: anchorgenius\n", "")),
+        ("R06", lambda r: replace_in(r / sk, "name: get-started\n", "")),
         ("R07", rename_skill_folder),
         ("R08", long_description),
         ("R09", long_body),
-        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/docs", "http" + "://anchorgenius.com/docs")),
-        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/docs", "https" + "://example.com/docs")),
-        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/docs", "https" + "://github.com/other/repo")),
+        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/privacy", "http" + "://anchorgenius.com/docs")),
+        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/privacy", "https" + "://example.com/docs")),
+        ("R10", lambda r: replace_in(r / "README.md", "https://anchorgenius.com/privacy", "https" + "://github.com/other/repo")),
         ("R11", short_readme),
         ("R11", rm("README.md")),
         ("R12", write_file("CLAUDE.md", "# Notes\n")),
