@@ -1,0 +1,50 @@
+# Page-Type Content Brief Blueprints
+
+Use these blueprints in Mode A (brief) and Mode B (draft review) after reading real Search Console demand (`gsc_query`) and current page content (`page_report`). Never invent factual values; mark missing real-world facts with `[NEEDS OWNER INPUT]`.
+
+## Cross-Template Passage and Verification Tests
+
+Apply these checks across every commercial, informational, and service template:
+- **Adjacent-qualifier test:** Does every claim keep its key condition, limit, tax basis, eligibility rule, or date right next to it in the same sentence or table row?
+- **Figure-to-table traceability test:** Can a reader trace every headline number to a visible HTML table showing the sample, method, units, and limits?
+- **Worked total-cost test (pricing/service/marketplace sell pages):** Can a reader with a realistic usage scenario work out their total periodic cost (allowance, overage/extras, billing period, tax inclusion) from plain HTML text on the page alone?
+- **Name parity check:** Do product, feature, plan, location, and UI names match across marketing pages, pricing, docs, and external profiles?
+
+## Ecommerce and Marketplace Templates
+
+- **Category / Facet:** Concise 2 to 3 sentence choosing intro (do not push the grid down); facet pages explain the attribute itself (trade-offs, certifications); short "which option fits you" block or comparison table; range-specific visible Q&As; optional text-only review theme summary with count and method (no review schema on listings).
+- **Product / Listing:** 4 to 6 specific key features; original copy stating who it is for **and who should pick something else**; verifiable evidence for claims (certificates, test dates); HTML specs table with units/model/SKU/GTIN; data-backed size/fit chart; comparison to 2 to 3 alternatives; balanced positive + critical verified buyer reviews; dated Q&A. Keep stock, delivery, and returns visible in plain text before add-to-cart.
+- **Brand / Seller Profile:** Original rationale for stocking or crafting; verifiable brand/maker facts table (origin, materials, warranty, marketplace-calculated stats with method and window); authorized status or verified trader status; categorized links to inventory and policies.
+- **Buying Guide / Gift Guide:** Question- or audience-matching H1; commercial or paid-placement disclosure; 3 to 5 standalone "Quick picks" or takeaways with reasons; decision steps; HTML use-case comparison table; first-hand usage observations including drawbacks; named expert editor + visible updated date (refresh out-of-stock picks each season).
+- **Policy / Buyer Protection / Sell-Side (`/sell/`):** Plain HTML (never PDF-only); visible last-updated date + change log; coverage bullets with exclusions inline; numbered claim or onboarding steps; country shipping table; **strict separation of statutory consumer rights vs voluntary policy**; plain-text fees with a worked calculation example and typical (median) seller context next to quotes.
+
+## SaaS Templates
+
+- **Home:** Category + job + audience in H1 and opening line; upfront starting price/trial near CTA; router summaries to feature, solution, and audience pages; verifiable customer proof with source and count.
+- **Feature:** Capability H1 in user words; 2 to 3 sentence answer-first summary; `<ol>` workflow steps + screenshots with alt text; HTML table of specs, limits, plan availability, and "not supported" items; named use-case quote linked to case study; feature FAQs with limits; last-updated date + changelog link.
+- **Solution:** Problem-led H1 before mentioning the product; product-agnostic step-by-step method; honest comparison (e.g., manual vs tool) including when not to buy; concrete before/after with sample and timeframe; setup prerequisites; ungated template where possible.
+- **Audience (`/for/<segment>/`):** Segment-native problem wording (never noun-swapped clones); 3 to 5 curated features; peer proof from the same segment; segment pricing synced with `/pricing/`; realistic day/month workflow; segment FAQs.
+- **Comparison (`/compare/<a-vs-b>/`):** Neutral H1; vendor disclosure + check date + corrections route; "choose X if..." for both products; HTML side-by-side table with identical criteria and citations; dedicated **"Where competitor is stronger"** section; like-for-like pricing at one stated usage level with date and tax basis; migration/switching steps.
+- **Integration:** Both product names in H1 + plan availability; setup steps matching exact UI labels; HTML table of synced data, permissions, refresh cadence, and limits; 2 to 4 concrete use cases; links to public ungated docs/API.
+- **Pricing:** Starting price, trial, and tax/VAT basis near top in raw HTML; side-by-side plan limits; full HTML feature matrix; overage rules; worked monthly cost examples in an HTML table; trial/refund/cancellation summary; visible effective/updated date and changelog.
+- **Case Study:** Result + customer + timeframe in H1; written permission + named customer; challenge/approach/results; measurement method (sample, frequency, atypicality context); real approved quotes + incentive disclosure; links to every feature used; published as HTML (not gated PDF).
+- **Docs / Help Article:** Task-based title in user terms; version/plan/date; 1 to 2 sentence quick answer up front; `<ol>` steps; raw HTML text code blocks (never code screenshots); troubleshooting Q&A; exact UI naming parity.
+
+## Publisher Templates
+
+- **Topic Hub:** Clear topic H1 + reviewer/editorial intro; curated **"Start here"** (3 to 6 evergreen guides); organized subtopics with counts; latest/updated articles; expert authors block; testing/standards link; short FAQs linking out to full guides.
+- **Article (Research / Test):** Specific non-clickbait headline; linked author + expert reviewer; published + updated dates with what changed; 3 to 5 numeric **Key findings** up front with conditions; jump-link TOC; transparent methodology (sample, units, timing); real HTML results table; original photos + alt text; **"What we did not test"** section; inline sources + corrections link.
+- **How-to Guide:** Task H1; 2 to 3 sentence Quick answer with exceptions; materials/time/difficulty; care-label or safety overrides; numbered single-action steps; fabric/variant HTML table; warnings; video transcript; troubleshooting Q&A.
+- **Review Roundup:** First-hand test scale in headline/byline; proximate affiliate disclosure + `rel="sponsored"`; "Best for" quick picks; quantitative test method + scoring weights; pros and cons; HTML comparison table explicitly labeling subset vs total tested ("3 of 12 tested"); **"Who should not buy these"**; **"Also tested / did not make the cut"** runner-ups; multiple sellers with price-check date.
+- **News Article:** Accurate who/what/when headline; published/updated times with time zone; reporter beat + location; inverted-pyramid factual lede; affected-items HTML table; attributed primary sources; timestamped **Updates and corrections** log; explicit opinion/sponsored label.
+- **Author / Adviser Profile:** Real name, photo, role, domain credentials, registration/membership ID + public register link (for regulated fields), practice areas + exclusions, spoken languages, conflict-of-interest disclosure, authored/reviewed archive, contact route, and "Profile last reviewed" date.
+
+## Local Business and Service Templates
+
+- **Locations Hub (`/locations/`):** SSR HTML list of every branch with address, hours, transport; HTML comparison table of branch differences (seating, dietary, accessibility, weekend hours); hours-at-a-glance table; visiting FAQs naming specific branches; explicit closed-branch notice if applicable.
+- **Location / Office Page:** Brand + category + neighborhood/city; NAP + today's and holiday hours; transport/parking; genuinely branch-only facts (local team + languages, local rules, branch-only offerings, workshops/events) to avoid doorway duplication; link to canonical service/pricing pages instead of cloning them; sibling links naming why to pick another branch.
+- **Menu:** HTML tables per category with descriptions, prices (tax basis stated), specific allergens (naming exact cereals/nuts, separating "contains" from "may contain traces"), dietary threshold definitions, time/location availability, and visible "Updated" date.
+- **Service Page (Consumer Pre-Order, B2B Catering, or Professional Service):** Answer-first 1-sentence summary (service, client type, area, starting price, main limit); side-by-side **Included / Not included**; who it is / is not for; process steps with timings/deadlines; named lead adviser; plain-text price + extras + notice/cancellation terms; client proof with permission; FAQs with conditions.
+- **Expert Guide (YMYL / Regulated Service):** Evergreen URL without year in slug paired with annualized title/H1 (plain-language name + official form number + year); qualified author AND reviewer linked to adviser profiles; updated date + change summary; short answer with main exceptions beside it; scope/exclusions; deadlines HTML table; penalty warning box with figures; inline official primary-source citations; soft non-blocking end link to the related service.
+- **Seasonal Page:** Evergreen URL updated in place; deadlines + branch exceptions + visible "Updated" date upfront; per-location holiday hours HTML table; seasonal offerings with prices/allergens; ordering steps; sell-out/walk-in rules; stale prior-year dates removed.
+- **About, Client Reviews & Contact:** Founding year/place, dated milestones (including closures), named team/qualifications, verifiable methods/suppliers, legal form/register/VAT/insurance, "What we do not do"; Reviews page shows rating + count + platform, provenance/no-incentive disclosure, star distribution, critical reviews with replies, and measured client stories; Contact/Booking states what happens next, plain-text NAP + hours, labeled form/booking slots with time zone, privacy notice at collection point, and legal business details.

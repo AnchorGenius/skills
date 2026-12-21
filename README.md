@@ -1,8 +1,19 @@
-# AnchorGenius for Claude Code
+# AnchorGenius Skills & Claude Code Plugin
 
-This plugin connects Claude Code to AnchorGenius. AnchorGenius answers SEO questions about your own websites from your Google Search Console data and a crawl of your pages. The plugin holds the server address and one skill. The skill tells Claude which tool answers which question.
+This repository holds the public AnchorGenius plugin and Agent Skills bundle. AnchorGenius answers SEO questions about your own websites from your Google Search Console data and a crawl of your pages.
 
-## Install
+## Included skills
+
+| Skill | What it does |
+|---|---|
+| `get-started` | Orientation, onboarding steps, and tool overview for AnchorGenius. |
+| `optimize-internal-links` | Find orphan pages, inspect inbound links, review server-ranked link candidates, and save or verify a link plan. |
+| `check-cannibalization` | Diagnose competing pages in Search Console, check stored canonicals and redirects, and decide whether to consolidate or differentiate. |
+| `analyze-on-page` | Run deterministic on-page checks for title, meta description, H1, heading structure, and opening paragraph, paired with live-page checklists. |
+| `improve-content` | Build a Search Console-grounded content update brief or review a pasted draft against on-page rules and passage-level standards. |
+| `improve-page-ranking` | Run a cross-lever diagnostic on one URL to pinpoint the single highest-impact SEO bottleneck first. |
+
+## Install in Claude Code
 
 ```
 /plugin marketplace add AnchorGenius/skills
@@ -19,6 +30,6 @@ Claude Code sends each tool call to the AnchorGenius server at https://anchorgen
 
 No backlink data, no keyword search volumes and no data on sites you have not added.
 
-## Licence
+## License
 
-MIT. The skill file is copied from the app. Do not edit it here.
+MIT. The workflow skills are synced from the AnchorGenius application (`resources/mcp-skills/`). Do not edit copied workflow files directly here without syncing from the app.
