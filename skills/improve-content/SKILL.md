@@ -1,6 +1,6 @@
 ---
 name: improve-content
-description: Create a Search Console-grounded content update brief for one page or review a user-pasted draft in AnchorGenius. Use when the user wants a content brief, wants to rewrite or improve a page's copy, outline, intro, title, or meta description, or wants a draft checked before publishing. Not for a pure deterministic head audit (analyze-on-page), diagnosing competing pages (check-cannibalization), internal links (optimize-internal-links), or broad cross-lever ranking triage (improve-page-ranking).
+description: Create a Search Console-grounded content update brief for one page or review a user-pasted draft in AnchorGenius using free reads (page_report with include_content true and gsc_query) first. Use when the user wants a content brief, wants to rewrite or improve a page's copy, outline, intro, title, or meta description, or wants a draft checked before publishing. Not for a pure deterministic head audit (analyze-on-page), diagnosing competing pages (check-cannibalization), internal links (optimize-internal-links), or broad cross-lever ranking triage (improve-page-ranking).
 ---
 
 # Improve page content
@@ -27,7 +27,7 @@ For page-type section blueprints and quality checks across ecommerce, SaaS, publ
 
 ## The path
 
-Start at the step the user is at. With one website, leave the website out; call `sites_list` only when needed to disambiguate.
+Start at the step the user is at. Omit `website` whenever the user says "my site" or gives a path without a domain: never ask for the domain first, and call `sites_list` (with no arguments) only if a tool reports multiple websites.
 
 1. **Read current page facts and body content:** Call `page_report` with `page` and `include_content` true (pass `keyword` only if the user named one).
    - If `meta.page_protected` is set: **Stop.** Warn the user not to edit the page.

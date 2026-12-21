@@ -1,6 +1,6 @@
 ---
 name: check-cannibalization
-description: Check whether two or more pages of a website compete for the same Search Console query in AnchorGenius, review stored canonical verdicts and redirect aliases, and decide whether to consolidate, differentiate, or keep them separate. Use when the user asks about cannibalization, competing URLs, duplicate yearly or location pages, or whether to merge two pages. Not for a single-page head audit (analyze-on-page), copy rewrites (improve-content), internal links (optimize-internal-links), or broad ranking triage (improve-page-ranking).
+description: Check whether two or more pages of a website compete for the same Search Console query in AnchorGenius via gsc_report and gsc_query, review stored canonical verdicts and redirect aliases, and decide whether to consolidate, differentiate, or keep them separate. Use when the user asks about cannibalization, competing URLs, duplicate yearly or location pages, or whether to merge two pages. Not for a single-page head audit (analyze-on-page), copy rewrites (improve-content), internal links (optimize-internal-links), or broad ranking triage (improve-page-ranking).
 ---
 
 # Check for cannibalizing pages
@@ -23,7 +23,7 @@ For vertical-specific conflict patterns (yearly URL clones, facet/search leaks, 
 
 ## The path
 
-Start at the step the user is at. With one website, leave the website out; call `sites_list` only when needed to disambiguate.
+Start at the step the user is at. Omit `website` whenever the user says "my site" or gives a path without a domain: never ask for the domain first, and call `sites_list` (with no arguments) only if a tool reports multiple websites.
 
 1. **Site-wide cannibalization scan:** Call `gsc_report` with `type` cannibalization (optional `focus` `money`|`all`, `severity` `low`|`medium`|`high`, or `include_resolved` true; never pass `url` or `query` here). Report findings in server order (worst `lost_clicks_estimate` first), noting each page's `role` (`keep` or `consolidate`) and `recommendation` as starting evidence.
 2. **One specific query or one specific page:** Because `gsc_report` with `type` cannibalization is site-wide, call `gsc_query` with `dimensions` `["query", "page"]` and a filter on the query or page.

@@ -1,6 +1,6 @@
 ---
 name: improve-page-ranking
-description: Diagnose why one page is not ranking higher in Google and prioritize the single highest-impact SEO lever to fix first in AnchorGenius. Use when the user asks how to rank a page higher, why a page is stuck on page 2, or how to recover lost traffic on a specific URL. Not for running only a head check (analyze-on-page), writing copy directly (improve-content), checking only competing pages (check-cannibalization), or executing a link plan (optimize-internal-links).
+description: Diagnose why one page is not ranking higher in Google and prioritize the single highest-impact SEO lever to fix first in AnchorGenius using free reads (gsc_query, gsc_report, page_report, link_report) before any paid analysis. Use when the user asks how to rank a page higher, why a page is stuck on page 2, or how to recover lost traffic on a specific URL or path. Not for running only a head check (analyze-on-page), writing copy directly (improve-content), checking only competing pages (check-cannibalization), or executing a link plan (optimize-internal-links).
 ---
 
 # Improve a page to rank better
@@ -22,11 +22,11 @@ This skill runs a cross-lever diagnostic on one page using free deterministic re
 
 ## The path
 
-Start at the step the user is at. With one website, leave the website out; call `sites_list` only when needed to disambiguate.
+Start at the step the user is at. Omit `website` whenever the user says "my site" or gives a path without a domain: never ask for the domain first, and call `sites_list` (with no arguments) only if a tool reports multiple websites.
 
 1. **Utility page gate:** If the target URL is a cart, checkout, login, or internal `/search/?q=` page, **Stop.** Explain that utility pages belong `noindex` (kept crawlable and usable for people and agents, not ranked).
 2. **Baseline performance, seasonality, drops, and history:**
-   - Call `gsc_query` with a single `equals` filter on `page` (full page URL), `dimensions` `["query"]`, `compare` `previous_period`, and `decompose` true to see clicks, impressions, CTR, weighted position, top queries, whether recent change came from `demand`, `rank`, or `ctr` (`effects_total`), and any attached `meta.decisions`, `meta.history_curve`, and `meta.events`.
+   - Call `gsc_query` filtered on `page` (`equals` with a full page URL, or `contains` when the user gave only a path such as `/guides/invoicing/`), `dimensions` `["query"]`, `compare` `previous_period`, and `decompose` true to see clicks, impressions, CTR, weighted position, top queries, whether recent change came from `demand`, `rank`, or `ctr` (`effects_total`), and any attached `meta.decisions`, `meta.history_curve`, and `meta.events`.
    - When diagnosing a traffic drop or shift, also check `gsc_report` with `type` `traffic_changes` (`series` `page`, `direction` `down`; site-wide across top pages, never pass `url`) for detected anomalies, sustained level shifts, `same_window_events`, and `meta.events`.
    - For seasonal or annual pages (holidays, gift guides, annual roundups, tax/deadline guides), run `gsc_query` filtered to the page with `compare` `previous_year` and `align_weekdays` true (and optionally site-wide `gsc_report` `type` `history` beyond 16 months, never passing `url`) so a normal seasonal curve is not misread as a ranking drop.
    - If the user asks specifically about Google AI search surfaces, `gsc_query` supports `scope` `generativeAi` (from 2026-05-18 onward; a subset of `overall`, never summed with it; supports `page`, `date`, `country`, `device` only, with no `query`, `position`, `segment`, or `decompose`).

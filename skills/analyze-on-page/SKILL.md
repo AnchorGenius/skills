@@ -23,7 +23,7 @@ For page-type-specific manual live-page checks that `page_report` cannot verify 
 
 ## The path
 
-Start at the step the user is at. With one website, leave the website out; call `sites_list` only when needed to disambiguate.
+Start at the step the user is at. Omit `website` whenever the user says "my site" or gives a path without a domain: never ask for the domain first, and call `sites_list` (with no arguments) only if a tool reports multiple websites.
 
 1. **Check for non-indexable utility URLs first:** If the user names a cart, checkout, login, or internal `/search/?q=` page and asks how to optimize it for rankings, **Stop.** Explain that these utility pages normally belong `noindex` (kept crawlable, fast, and usable for people and AI agents, not optimized to rank).
 2. **Single page or site-wide failing list:**
