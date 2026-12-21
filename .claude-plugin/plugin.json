@@ -1,7 +1,7 @@
 {
   "name": "anchorgenius",
-  "version": "1.0.0",
-  "description": "Ask Claude about your own websites, from your Google Search Console data and a crawl of your pages. Adds the AnchorGenius server and a skill that tells Claude which tool answers which SEO question.",
+  "version": "1.1.0",
+  "description": "Ask Claude about your own websites, from your Google Search Console data and a crawl of your pages. Adds the AnchorGenius MCP server and six SEO workflow skills for getting started, internal links, cannibalization, on-page audits, content briefs, and ranking diagnostics.",
   "author": {
     "name": "SPARQ VENTURES UG (haftungsbeschränkt)",
     "url": "https://anchorgenius.com"
@@ -16,7 +16,10 @@
     "gsc",
     "quick-wins",
     "competing-pages",
-    "internal-links"
+    "internal-links",
+    "on-page-seo",
+    "content-brief",
+    "cannibalization"
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://anchorgenius.com/docs",
